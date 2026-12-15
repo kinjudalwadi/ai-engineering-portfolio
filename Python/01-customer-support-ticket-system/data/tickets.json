@@ -1,1 +1,44 @@
-[]
+[
+    {
+        "ticket_id": 1,
+        "customer_name": "kkd",
+        "issue": "login fail",
+        "priority": "Medium",
+        "status": "Open"
+    },
+    {
+        "ticket_id": 2,
+        "customer_name": "kp",
+        "issue": "fail",
+        "priority": "High",
+        "status": "In Progress"
+    },
+    {
+        "ticket_id": 3,
+        "customer_name": "kk",
+        "issue": "fail",
+        "priority": "High",
+        "status": "Open"
+    },
+    {
+        "ticket_id": 4,
+        "customer_name": "yogi",
+        "issue": "login fail",
+        "priority": "High",
+        "status": "Open"
+    },
+    {
+        "ticket_id": 5,
+        "customer_name": "6",
+        "issue": "dsd",
+        "priority": "Medium",
+        "status": "Open"
+    },
+    {
+        "ticket_id": 6,
+        "customer_name": "kkl",
+        "issue": "system",
+        "priority": "Medium",
+        "status": "Open"
+    }
+]
