@@ -1,0 +1,16 @@
+{
+    "project": "Financial Fraud Detection Platform",
+    "model": "Random Forest Classifier",
+    "selected_threshold": 0.4,
+    "test_samples": 56746,
+    "actual_fraud": 95,
+    "detected_fraud": 68,
+    "missed_fraud": 27,
+    "false_positives": 3,
+    "true_negatives": 56648,
+    "precision": 0.9577464788732394,
+    "recall": 0.7157894736842105,
+    "f1_score": 0.8192771084337349,
+    "roc_auc": 0.9297405443672198,
+    "pr_auc": 0.8029344529145713
+}
