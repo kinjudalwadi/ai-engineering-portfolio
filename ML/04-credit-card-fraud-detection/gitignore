@@ -1,0 +1,35 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Dataset files (keep safely in Google Drive)
+data/
+
+# Generated predictions
+outputs/
+
+# Application logs
+logs/
+
+# Keep only the final model for API deployment
+models/*.pkl
+!models/final_fraud_detection_model.pkl
+
+# Jupyter files
+.ipynb_checkpoints/
+*.ipynb
+
+# Environment variables and secrets
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
