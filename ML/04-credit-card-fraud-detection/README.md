@@ -1,240 +1,266 @@
-# Credit Card Fraud Detection — Enterprise ML Platform
+# Financial Fraud Detection Platform
 
-An end-to-end Machine Learning platform for detecting potentially fraudulent credit card transactions. This project demonstrates the evolution from an initial Logistic Regression experiment to an enterprise-style Random Forest fraud detection system with REST API, automated testing, logging, Docker configuration, and CI workflow.
+An end-to-end Machine Learning-based Financial Fraud Detection Platform built using Python, Scikit-learn, FastAPI, Docker, Pytest, and GitHub Actions.
+
+The project demonstrates two stages of development:
+
+1. **Exploratory Machine Learning:** Credit card fraud detection using Logistic Regression.
+2. **Enterprise Fraud Detection Platform:** A production-oriented fraud detection system using Random Forest, a REST API, automated testing, model configuration, logging, and CI automation.
+
+---
 
 ## Project Overview
 
-This project has two development stages:
+The platform analyzes financial transactions and predicts whether a transaction is potentially fraudulent.
 
-1. **Stage 1 — Initial Machine Learning Implementation:** Exploratory data analysis, class imbalance analysis, Logistic Regression, and classification threshold comparison.
-2. **Stage 2 — Enterprise Fraud Detection Platform:** Random Forest model, validation-based threshold optimization, FastAPI prediction services, input validation, logging, automated testing, Docker configuration, and GitHub Actions CI.
+It includes:
 
-## Stage 1 — Initial Machine Learning Implementation
+- Data preprocessing and validation
+- Exploratory data analysis
+- Imbalanced classification
+- Logistic Regression baseline model
+- Random Forest classification model
+- Probability-based fraud prediction
+- Validation-based threshold selection
+- FastAPI REST endpoints
+- Input validation using Pydantic
+- Automated API tests using Pytest
+- Docker configuration
+- GitHub Actions CI workflow
+- Model persistence and configuration
+
+**Note:** The dataset contains anonymized PCA-transformed transaction features. This project is a portfolio demonstration and has not been validated on live banking transactions.
+
+---
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| Data Processing | Pandas, NumPy |
+| Machine Learning | Scikit-learn |
+| Model Persistence | Joblib |
+| API Framework | FastAPI |
+| API Validation | Pydantic |
+| API Server | Uvicorn |
+| Testing | Pytest |
+| Containerization | Docker |
+| CI Automation | GitHub Actions |
+| Data Visualization | Matplotlib, Seaborn |
+
+---
+
+## Dataset Information
+
+The project uses a publicly available credit card fraud detection dataset.
+
+**Dataset Source:**  
+https://huggingface.co/datasets/David-Egea/Creditcard-fraud-detection
+
+### Dataset Cleaning
+
+| Description | Records |
+|---|---:|
+| Original records | 284,807 |
+| Duplicate records removed | 1,081 |
+| Cleaned records | 283,726 |
+| Genuine transactions | 283,253 |
+| Fraudulent transactions | 473 |
+
+The cleaned dataset contains 30 input features and one target column (`Class`).
+
+The dataset is highly imbalanced, making precision, recall, F1-score, ROC-AUC, and PR-AUC important evaluation metrics.
+
+### Train-Test Split
+
+The cleaned dataset was divided using stratified sampling.
+
+| Dataset | Records | Fraud Cases |
+|---|---:|---:|
+| Training | 226,980 | 378 |
+| Testing | 56,746 | 95 |
+
+A separate validation split was used for model threshold selection. The test set was kept separate for final evaluation.
+
+---
+
+## Stage 1: Exploratory Machine Learning Implementation
+
+The initial implementation uses Logistic Regression as a baseline fraud classification model.
 
 **Notebook:** `Credit_Card_Fraud_Detection.ipynb`
 
-### Dataset
-
-- Dataset: Credit Card Fraud Detection
-- Original records: 284,807
-- Genuine transactions: 284,315
-- Fraud transactions: 492
-- Features: 30
-- Target column: `Class`
-
-### Technologies
-
-- Python
-- Pandas and NumPy
-- Matplotlib and Seaborn
-- Scikit-learn
-- Google Colab
-
-### Workflow
-
-1. Dataset loading and exploratory data analysis
-2. Missing-value and duplicate analysis
-3. Class distribution analysis
-4. Stratified train-test split
-5. Feature scaling for Time and Amount
-6. Logistic Regression model training
-7. Fraud prediction and evaluation
-8. Confusion matrix analysis
-9. Classification threshold comparison
-
 ### Logistic Regression Results
 
-Default classification threshold: `0.50`
-
-| Metric | Score |
+| Metric | Result |
 |---|---:|
 | Accuracy | 97.55% |
 | Precision | 6.10% |
 | Recall | 91.84% |
-| F1 Score | 11.44% |
+| F1-Score | 11.44% |
 | ROC-AUC | 97.22% |
 
-**Confusion Matrix**
+### Confusion Matrix
 
-| Actual Class | Predicted Genuine | Predicted Fraud |
+| | Predicted Genuine | Predicted Fraud |
 |---|---:|---:|
-| Genuine | 55,478 | 1,386 |
-| Fraud | 8 | 90 |
+| Actual Genuine | 55,478 | 1,386 |
+| Actual Fraud | 8 | 90 |
 
-### Classification Threshold Comparison
-
-| Threshold | Precision | Recall | F1 Score |
-|---|---:|---:|---:|
-| 0.30 | 2.73% | 91.84% | 5.30% |
-| 0.50 | 6.10% | 91.84% | 11.44% |
-| 0.70 | 12.14% | 90.82% | 21.42% |
-
-The initial implementation demonstrates how class imbalance affects classification performance and why precision, recall, and threshold selection are important in fraud detection.
+The baseline model demonstrates the importance of recall and precision trade-offs when working with highly imbalanced financial datasets.
 
 ---
 
-## Stage 2 — Enterprise Financial Fraud Detection Platform
+## Stage 2: Enterprise Fraud Detection Platform
 
-### Project Objective
+The second implementation extends the initial notebook into an API-based fraud detection platform.
 
-Build an end-to-end fraud detection platform that combines a trained Machine Learning model with a REST API, transaction validation, prediction logging, automated tests, and deployment configuration.
+### Model Development
 
-### Dataset Preparation
+A Random Forest classifier was trained with:
 
-- Original dataset: 284,807 transactions
-- Duplicate records removed: 1,081
-- Cleaned dataset: 283,726 transactions
-- Genuine transactions: 283,253
-- Fraud transactions: 473
-- Training set: 226,980 transactions
-- Test set: 56,746 transactions
-
-The data was split using stratified sampling. A separate validation set was used for threshold selection, while the final test set was kept separate for final evaluation.
-
-### Machine Learning Model
-
-- Algorithm: Random Forest Classifier
-- Class imbalance handling: `class_weight="balanced"`
-- Number of estimators: 100
-- Classification threshold: 0.40
+- 100 estimators
+- Balanced class weights
 - Random state: 42
+- Parallel processing enabled
 
-**Final model:** `models/final_fraud_detection_model.pkl`
+The decision threshold was selected using validation data rather than relying only on the default 0.50 threshold.
 
-**Model configuration:** `models/final_model_config.json`
-
-**Threshold configuration:** `models/fraud_threshold_config.json`
-
-The classification threshold was selected using validation data and the final model was evaluated on the held-out test set.
+**Selected threshold: 0.40**
 
 ### Final Random Forest Test Results
 
-| Metric | Score |
+| Metric | Result |
 |---|---:|
-| Precision | 0.9577 |
-| Recall | 0.7158 |
-| F1 Score | 0.8193 |
-| ROC-AUC | 0.9297 |
-| PR-AUC | 0.8029 |
+| Precision | 95.77% |
+| Recall | 71.58% |
+| F1-Score | 81.93% |
+| ROC-AUC | 92.97% |
+| PR-AUC | 80.29% |
 
-**Confusion Matrix**
+### Confusion Matrix
 
-| Actual Class | Predicted Genuine | Predicted Fraud |
+| | Predicted Genuine | Predicted Fraud |
 |---|---:|---:|
-| Genuine | 56,648 | 3 |
-| Fraud | 27 | 68 |
+| Actual Genuine | 56,648 | 3 |
+| Actual Fraud | 27 | 68 |
 
-**Test set summary:**
-
-- Total transactions: 56,746
-- Actual fraudulent transactions: 95
-- Fraudulent transactions detected: 68
-- False negatives: 27
-- False positives: 3
-
-The model demonstrates strong precision on this test split while retaining scope for improving fraud recall.
-
-**Important:** These results apply only to this anonymized dataset and specific test split. They do not guarantee performance on real-world banking transactions.
+The model achieved high precision on the held-out test dataset, with a limited number of false-positive predictions.
 
 ---
 
-## Enterprise Platform Features
+## Model Artifacts
 
-- Single transaction fraud prediction
-- Batch transaction fraud prediction
-- Fraud probability scoring
-- Configurable classification threshold
-- Input feature validation
-- Missing and unexpected feature detection
-- NaN and infinite value validation
-- API request and prediction logging
-- Automated API testing using Pytest
-- Docker deployment configuration
-- GitHub Actions CI workflow
+The final trained model and its configuration are stored in the `models/` directory.
 
-## API Documentation
+| File | Description |
+|---|---|
+| `final_fraud_detection_model.pkl` | Trained Random Forest model |
+| `final_model_config.json` | Model feature and configuration details |
+| `fraud_threshold_config.json` | Selected fraud prediction threshold |
 
-The REST API is developed using FastAPI, Pydantic, and Uvicorn.
+---
+
+## REST API
+
+The platform provides a REST API built with FastAPI.
+
+**Application:** Financial Fraud Detection API  
+**Version:** 1.0.0
 
 ### Available Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/health` | API health check |
-| POST | `/predict` | Predict fraud for a single transaction |
-| POST | `/predict-batch` | Predict fraud for multiple transactions |
-| GET | `/docs` | Interactive Swagger documentation |
-| GET | `/redoc` | ReDoc API documentation |
+| GET | `/health` | Health check |
+| POST | `/predict` | Predict a single transaction |
+| POST | `/predict-batch` | Predict multiple transactions |
 
-### API Capabilities
+### API Documentation
 
-- Accepts transaction features as JSON.
-- Validates required feature names and numeric values.
-- Calculates fraud probability using the trained model.
-- Applies the configured classification threshold.
-- Returns prediction results and fraud status.
-- Handles invalid input with appropriate HTTP errors.
+Once the API is running:
+
+- Swagger UI: `http://localhost:8000/docs`
+- ReDoc: `http://localhost:8000/redoc`
+- OpenAPI schema: `http://localhost:8000/openapi.json`
+
+### API Features
+
+- Request validation using Pydantic
+- Required feature validation
+- Missing and unexpected feature detection
+- Numeric and finite-value validation
+- Fraud probability calculation
+- Configurable decision threshold
+- Single and batch transaction prediction
+- Application logging
+
+---
 
 ## Automated Testing
 
-**Testing framework:** Pytest
+The API is tested using Pytest and FastAPI TestClient.
 
-The API test suite covers:
+### Test Coverage
 
-1. Health endpoint response
-2. Single transaction request validation
-3. Fraud prediction response validation
-4. Batch prediction
-5. Missing feature validation
-6. Unexpected feature validation
-7. Empty batch request validation
+- Health endpoint
+- Single transaction request validation
+- Fraud prediction response validation
+- Batch prediction
+- Missing feature validation
+- Unexpected feature validation
+- Empty batch validation
 
-### Latest Test Results
+### Test Results
 
-| Result | Count |
+| Description | Result |
 |---|---:|
+| Total tests | 7 |
 | Passed | 7 |
 | Failed | 0 |
-| Total | 7 |
 
-The API test report is available at:
+The tests validate API behavior and response handling. They do not independently establish the real-world correctness of every individual transaction prediction.
 
-`reports/api_test_report.json`
+Test report: `reports/api_test_report.json`
 
-## Logging
-
-The API includes application logging for monitoring incoming requests and prediction activity.
-
-Log directory:
-
-`logs/`
-
-Runtime logs are excluded from GitHub to avoid committing generated log files.
+---
 
 ## Docker Configuration
 
-The project includes the following Docker-related files:
+Docker configuration is included to support containerized deployment.
+
+Files:
 
 - `Dockerfile`
 - `.dockerignore`
 - `requirements.txt`
 
-The Dockerfile defines the application environment, installs dependencies, copies the API and final model artifacts, and starts the FastAPI service using Uvicorn.
+### Build Docker Image
 
-**Current status:** Docker configuration created. Docker image build and container execution are pending verification in a Docker Desktop environment.
+```bash
+docker build -t financial-fraud-detection:1.0 .
+```
 
-## GitHub Actions CI
+### Run Docker Container
+
+```bash
+docker run -d -p 8000:8000 --name fraud-api financial-fraud-detection:1.0
+```
+
+**Status:** Docker configuration is prepared. Docker image build and container execution are pending verification.
+
+---
+
+## GitHub Actions – Continuous Integration
+
+A GitHub Actions workflow is configured to automate API testing.
 
 Workflow file:
 
 `.github/workflows/ci.yml`
 
-The CI workflow is configured to run on:
-
-- Pushes to the `main` branch
-- Pull requests targeting the `main` branch
-
-### CI Pipeline Steps
+### CI Pipeline
 
 1. Checkout repository
 2. Set up Python 3.13
@@ -242,94 +268,85 @@ The CI workflow is configured to run on:
 4. Install Pytest
 5. Execute API tests
 
-**Current status:** Workflow file created and uploaded. Successful GitHub Actions execution is pending verification.
+The workflow is configured to run on pushes and pull requests targeting the `main` branch.
+
+**Status:** Workflow configuration is uploaded. Execution status should be verified in the GitHub Actions tab.
+
+---
 
 ## Project Structure
 
 ```text
-04-credit-card-fraud-detection/
-│
-├── Credit_Card_Fraud_Detection.ipynb
-├── README.md
-├── Dockerfile
-├── .dockerignore
-├── .gitignore
-├── requirements.txt
-│
-├── api/
-│   └── app.py
-│
-├── models/
-│   ├── fraud_threshold_config.json
-│   ├── final_fraud_detection_model.pkl
-│   └── final_model_config.json
-│
-├── reports/
-│   ├── random_forest_threshold_results.csv
-│   ├── final_evaluation_report.json
-│   └── api_test_report.json
-│
-├── tests/
-│   └── test_api.py
-│
-└── .github/
-    └── workflows/
-        └── ci.yml
+ML/
+└── 04-credit-card-fraud-detection/
+    │
+    ├── Credit_Card_Fraud_Detection.ipynb
+    ├── README.md
+    ├── requirements.txt
+    ├── Dockerfile
+    ├── .dockerignore
+    ├── .gitignore
+    │
+    ├── api/
+    │   └── app.py
+    │
+    ├── models/
+    │   ├── final_fraud_detection_model.pkl
+    │   ├── final_model_config.json
+    │   └── fraud_threshold_config.json
+    │
+    ├── reports/
+    │   ├── final_evaluation_report.json
+    │   ├── random_forest_threshold_results.csv
+    │   └── api_test_report.json
+    │
+    ├── tests/
+    │   └── test_api.py
+    │
+    └── .github/
+        └── workflows/
+            └── ci.yml
 ```
 
-### Data and Generated Files
+**Note:** Raw datasets, generated prediction outputs, application logs, and backup README files are excluded from the GitHub project upload.
 
-The project also maintains the following directories in the development environment:
+---
 
-- `data/raw/` — original dataset
-- `data/processed/` — cleaned dataset
-- `outputs/` — generated fraud predictions
-- `logs/` — runtime application logs
+## Key Learning Outcomes
 
-Large datasets, generated outputs, intermediate model artifacts, and runtime logs are excluded from GitHub using `.gitignore`.
+- Handling highly imbalanced classification datasets
+- Data cleaning and preprocessing
+- Logistic Regression and Random Forest
+- Model evaluation and threshold optimization
+- Precision-recall trade-off analysis
+- Model serialization and configuration management
+- Building REST APIs with FastAPI
+- Request validation using Pydantic
+- Automated API testing using Pytest
+- Docker-based deployment preparation
+- CI pipeline configuration using GitHub Actions
+- Organizing an end-to-end ML project
 
-## Limitations
+---
 
-- Dataset features are anonymized and do not represent actual customer information.
-- The model has not been validated on live banking transactions.
-- Fraud recall can be improved further.
-- False negatives remain a significant consideration.
-- API authentication and rate limiting are not implemented.
-- Docker image build and cloud deployment are pending.
-- Model explainability and drift monitoring are not yet implemented.
+## Future Improvements
 
-## Future Enhancements
-
-- Model explainability using SHAP
-- Database integration for transaction records
-- API authentication and rate limiting
-- Model drift detection and monitoring
-- Fraud monitoring dashboard
-- CI/CD deployment automation
+- Docker image build and deployment verification
 - Cloud deployment
-- Improved fraud recall through further model experimentation
+- Database integration for prediction history
+- Model monitoring and drift detection
+- Authentication and API security
+- Structured prediction audit logs
+- Automated model retraining pipeline
 
-## Project Status
-
-| Component | Status |
-|---|---|
-| Initial Logistic Regression implementation | Complete |
-| Dataset cleaning and preparation | Complete |
-| Random Forest model training | Complete |
-| Validation-based threshold optimization | Complete |
-| Final model evaluation | Complete |
-| FastAPI development | Complete |
-| Input validation | Complete |
-| Application logging | Complete |
-| API automated tests | 7 passed |
-| Docker configuration | Complete |
-| Docker image build | Pending |
-| GitHub Actions workflow | Created |
-| GitHub Actions execution | Pending verification |
-| Cloud deployment | Pending |
+---
 
 ## Author
 
-AI Engineering Portfolio — Machine Learning Project 04
+**AI Engineering Portfolio Project**
 
-**Project:** Credit Card Fraud Detection — Enterprise ML Platform
+Developed as an end-to-end Machine Learning and API engineering portfolio project.
+
+**Project:** Financial Fraud Detection Platform  
+**Category:** Machine Learning / Backend API / MLOps Foundations  
+**Version:** 1.0.0
