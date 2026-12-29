@@ -248,8 +248,7 @@ docker build -t financial-fraud-detection:1.0 .
 docker run -d -p 8000:8000 --name fraud-api financial-fraud-detection:1.0
 ```
 
-**Status:** Docker configuration is prepared. Docker image build and container execution are pending verification.
-
+**Status:** Docker image build, container execution, and API health check successfully verified.
 ---
 
 ## GitHub Actions – Continuous Integration
@@ -270,8 +269,7 @@ Workflow file:
 
 The workflow is configured to run on pushes and pull requests targeting the `main` branch.
 
-**Status:** Workflow configuration is uploaded. Execution status should be verified in the GitHub Actions tab.
-
+**Status:** GitHub Actions CI workflow successfully completed. API tests passed, Docker image built, and container health check verified.
 ---
 
 ## Project Structure
