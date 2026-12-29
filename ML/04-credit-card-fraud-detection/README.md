@@ -329,7 +329,7 @@ ML/
 
 ## Future Improvements
 
-- Docker image build and deployment verification
+- Production cloud deployment
 - Cloud deployment
 - Database integration for prediction history
 - Model monitoring and drift detection
