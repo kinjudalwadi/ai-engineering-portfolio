@@ -330,7 +330,6 @@ ML/
 ## Future Improvements
 
 - Production cloud deployment
-- Cloud deployment
 - Database integration for prediction history
 - Model monitoring and drift detection
 - Authentication and API security
