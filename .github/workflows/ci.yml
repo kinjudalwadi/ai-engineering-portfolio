@@ -34,3 +34,6 @@ jobs:
 
       - name: Run API tests
         run: pytest tests/ -v
+
+      - name: Build Docker Image
+        run: docker build -t financial-fraud-detection:1.0 .
